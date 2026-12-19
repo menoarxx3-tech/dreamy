@@ -1,0 +1,14 @@
+<%- include('partials/head', { bodyClass: 'page-404' }) %>
+<%- include('partials/header') %>
+<main id="main" class="page lost">
+  <div class="wrap lost__inner">
+    <div class="lost__moon" aria-hidden="true"></div>
+    <h1 class="display"><%= title %></h1>
+    <p>Kjo faqe është zhdukur si një re. Provo katalogun ose kthehu në ballinë.</p>
+    <div class="hero__actions">
+      <a class="btn btn--ink" href="/katalogu">Shiko katalogun</a>
+      <a class="btn btn--ghost" href="/">Ballina</a>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>

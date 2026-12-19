@@ -1,0 +1,25 @@
+<header class="nav" data-nav>
+  <a class="nav__brand" href="/" aria-label="<%= settings.brand %>, faqja kryesore">
+    <svg class="nav__moon" viewBox="0 0 32 32" aria-hidden="true"><path d="M21 4a12 12 0 1 0 7 19A10 10 0 0 1 21 4Z"/></svg>
+    <span>Dreamy <em>Decor</em></span>
+  </a>
+  <nav class="nav__links" id="menu" aria-label="Menyja kryesore">
+    <a href="/" class="<%= path === '/' ? 'is-active' : '' %>">Ballina</a>
+    <a href="/katalogu" class="<%= path.startsWith('/katalogu') || path.startsWith('/produkt') ? 'is-active' : '' %>">Katalogu</a>
+    <a href="/rreth-nesh" class="<%= path === '/rreth-nesh' ? 'is-active' : '' %>">Rreth nesh</a>
+    <a href="/kontakt" class="<%= path === '/kontakt' ? 'is-active' : '' %>">Kontakt</a>
+    <div class="nav__mobile-cats">
+      <% navCategories.forEach(function (c) { %>
+        <a href="/katalogu?kategoria=<%= c.slug %>"><span style="background:<%= c.color %>"></span><%= c.name %></a>
+      <% }) %>
+    </div>
+  </nav>
+  <div class="nav__actions">
+    <% if (settings.whatsapp) { %>
+      <a class="btn btn--small btn--ink nav__cta" href="https://wa.me/<%= settings.whatsapp %>" target="_blank" rel="noopener">Porosit</a>
+    <% } %>
+    <button class="nav__toggle" aria-controls="menu" aria-expanded="false" data-menu-toggle>
+      <span></span><span></span><span class="sr">Hap menynë</span>
+    </button>
+  </div>
+</header>

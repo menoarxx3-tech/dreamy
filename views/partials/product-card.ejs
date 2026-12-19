@@ -1,0 +1,22 @@
+<article class="card" data-tilt>
+  <a class="card__link" href="/produkt/<%= p.slug %>">
+    <div class="card__media">
+      <% if (p.images && p.images[0]) { %>
+        <img src="<%= p.images[0] %>" alt="<%= p.name %>" loading="lazy" width="600" height="750">
+      <% } else { %>
+        <div class="card__empty" aria-hidden="true"></div>
+      <% } %>
+      <% if (p.oldPrice && p.oldPrice > p.price) { %><span class="card__badge">Ofertë</span><% } %>
+      <% if (!p.inStock) { %><span class="card__badge card__badge--muted">Mbaroi</span><% } %>
+      <span class="card__glare" aria-hidden="true"></span>
+    </div>
+    <div class="card__body">
+      <% if (p.category) { %><span class="card__cat"><i style="background:<%= p.category.color %>"></i><%= p.category.name %></span><% } %>
+      <h3 class="card__title"><%= p.name %></h3>
+      <p class="card__price">
+        <%= money(p.price) %>
+        <% if (p.oldPrice && p.oldPrice > p.price) { %><s><%= money(p.oldPrice) %></s><% } %>
+      </p>
+    </div>
+  </a>
+</article>

@@ -1,0 +1,23 @@
+{
+  "name": "dreamydecor",
+  "version": "1.0.0",
+  "description": "Dreamy Decor: faqe dekori me katalog dhe panel admini (Node.js, Express, EJS, pa databazë)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "multer": "^2.5.0",
+    "three": "^0.170.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "private": true
+}

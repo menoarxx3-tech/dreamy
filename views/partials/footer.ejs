@@ -1,0 +1,44 @@
+<footer class="footer">
+  <div class="footer__sky" aria-hidden="true"></div>
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <p class="footer__word">Dreamy Decor</p>
+      <p class="footer__line">Gjëra të vogla që e bëjnë shtëpinë të ndihet si ëndërr.</p>
+    </div>
+    <div class="footer__cols">
+      <div>
+        <h3>Katalogu</h3>
+        <ul>
+          <% navCategories.forEach(function (c) { %>
+            <li><a href="/katalogu?kategoria=<%= c.slug %>"><%= c.name %></a></li>
+          <% }) %>
+        </ul>
+      </div>
+      <div>
+        <h3>Na gjeni</h3>
+        <ul>
+          <% if (settings.address) { %><li><%= settings.address %></li><% } %>
+          <% if (settings.hours) { %><li><%= settings.hours %></li><% } %>
+          <% if (settings.phone) { %><li><a href="tel:<%= settings.phone.replace(/\s/g,'') %>"><%= settings.phone %></a></li><% } %>
+          <% if (settings.email) { %><li><a href="mailto:<%= settings.email %>"><%= settings.email %></a></li><% } %>
+        </ul>
+      </div>
+      <div>
+        <h3>Na ndiqni</h3>
+        <ul>
+          <% if (settings.instagram) { %><li><a href="<%= settings.instagram %>" target="_blank" rel="noopener">Instagram</a></li><% } %>
+          <% if (settings.facebook) { %><li><a href="<%= settings.facebook %>" target="_blank" rel="noopener">Facebook</a></li><% } %>
+          <% if (settings.tiktok) { %><li><a href="<%= settings.tiktok %>" target="_blank" rel="noopener">TikTok</a></li><% } %>
+          <% if (settings.whatsapp) { %><li><a href="https://wa.me/<%= settings.whatsapp %>" target="_blank" rel="noopener">WhatsApp</a></li><% } %>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer__base">
+    <span>© <%= new Date().getFullYear() %> <%= settings.brand %></span>
+    <a href="/admin">Hyrje për adminin</a>
+  </div>
+</footer>
+<script src="/js/main.js" defer></script>
+</body>
+</html>

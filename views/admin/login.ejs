@@ -1,0 +1,16 @@
+<%- include('_head') %>
+<main class="login">
+  <form class="login__card" method="post" action="/admin/hyr">
+    <svg class="login__moon" viewBox="0 0 32 32" aria-hidden="true"><path d="M21 4a12 12 0 1 0 7 19A10 10 0 0 1 21 4Z"/></svg>
+    <h1>Hyrje për adminin</h1>
+    <p>Menaxho katalogun, kategoritë dhe mesazhet.</p>
+    <% if (error) { %><p class="aerr" role="alert"><%= error %></p><% } %>
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label class="afield"><span>Përdoruesi</span><input name="username" autocomplete="username" required autofocus></label>
+    <label class="afield"><span>Fjalëkalimi</span><input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="abtn abtn--ink abtn--wide" type="submit">Hyr</button>
+    <a class="login__back" href="/">Kthehu te faqja</a>
+  </form>
+</main>
+</body>
+</html>

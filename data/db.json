@@ -1,0 +1,227 @@
+{
+  "settings": {
+    "brand": "Dreamy Decor",
+    "phone": "+383 44 000 000",
+    "whatsapp": "38344000000",
+    "email": "info@dreamydecor.com",
+    "address": "Prishtinë, Kosovë",
+    "hours": "E hënë – e shtunë, 10:00 – 20:00",
+    "instagram": "https://instagram.com/dreamydecor",
+    "facebook": "",
+    "tiktok": ""
+  },
+  "categories": [
+    {
+      "id": "c1",
+      "slug": "vazo-qeramike",
+      "name": "Vazo & qeramikë",
+      "tagline": "Forma të buta për lule dhe degë të thata",
+      "color": "#b8aef0",
+      "order": 1
+    },
+    {
+      "id": "c2",
+      "slug": "qirinj-aroma",
+      "name": "Qirinj & aroma",
+      "tagline": "Dritë e ngrohtë për mbrëmjet e qeta",
+      "color": "#f2c9c4",
+      "order": 2
+    },
+    {
+      "id": "c3",
+      "slug": "ndricim",
+      "name": "Ndriçim",
+      "tagline": "Llamba që e mbushin dhomën me dritë të butë",
+      "color": "#f6e3b8",
+      "order": 3
+    },
+    {
+      "id": "c4",
+      "slug": "tekstile",
+      "name": "Tekstile",
+      "tagline": "Jastëkë dhe batanije për çdo kënd të shtëpisë",
+      "color": "#cfc3ee",
+      "order": 4
+    },
+    {
+      "id": "c5",
+      "slug": "art-pasqyra",
+      "name": "Art & pasqyra",
+      "tagline": "Muret marrin jetë me pak detaje",
+      "color": "#c9d6c4",
+      "order": 5
+    }
+  ],
+  "products": [
+    {
+      "id": "p1",
+      "slug": "vazo-hena",
+      "name": "Vazo Hëna",
+      "categoryId": "c1",
+      "price": 34,
+      "oldPrice": null,
+      "description": "Vazo qeramike me formë të rrumbullakët dhe ngjyrë lila të butë. E bukur bosh në raft, ose me disa degë të thata.",
+      "material": "Qeramikë e glazuar",
+      "dimensions": "Ø 18 × 28 cm",
+      "featured": true,
+      "inStock": true,
+      "images": [
+        "/img/seed/vazo-hena.svg"
+      ],
+      "createdAt": "2026-12-18T21:05:46.276Z"
+    },
+    {
+      "id": "p2",
+      "slug": "vazo-rere",
+      "name": "Vazo Rëra",
+      "categoryId": "c1",
+      "price": 29,
+      "oldPrice": 36,
+      "description": "Vazo e gjatë me sipërfaqe mat dhe vija të lehta. Shkon mirë me bar pampas dhe lule të thata.",
+      "material": "Qeramikë mat",
+      "dimensions": "Ø 14 × 34 cm",
+      "featured": false,
+      "inStock": true,
+      "images": [
+        "/img/seed/vazo-rere.svg"
+      ],
+      "createdAt": "2026-12-17T21:05:46.279Z"
+    },
+    {
+      "id": "p3",
+      "slug": "qiri-lavande",
+      "name": "Qiri Lavandë",
+      "categoryId": "c2",
+      "price": 18,
+      "oldPrice": null,
+      "description": "Qiri me dyll soje dhe aromë lavande. Digjet rreth 45 orë.",
+      "material": "Dyll soje, fitil pambuku",
+      "dimensions": "Ø 8 × 14 cm",
+      "featured": true,
+      "inStock": true,
+      "images": [
+        "/img/seed/qiri-lavande.svg"
+      ],
+      "createdAt": "2026-12-16T21:05:46.279Z"
+    },
+    {
+      "id": "p4",
+      "slug": "set-qirinj-agimi",
+      "name": "Set qirinjsh Agimi",
+      "categoryId": "c2",
+      "price": 26,
+      "oldPrice": null,
+      "description": "Tre qirinj shtyllë në lartësi të ndryshme, në tonet e agimit.",
+      "material": "Dyll parafine pa aromë",
+      "dimensions": "10 / 15 / 8 cm",
+      "featured": false,
+      "inStock": true,
+      "images": [
+        "/img/seed/qiri-tre.svg"
+      ],
+      "createdAt": "2026-12-15T21:05:46.279Z"
+    },
+    {
+      "id": "p5",
+      "slug": "llamba-hena-e-plote",
+      "name": "Llamba Hëna e plotë",
+      "categoryId": "c3",
+      "price": 89,
+      "oldPrice": 110,
+      "description": "Llambë e varur në formë hëne, me dritë të ngrohtë që nuk të vret sytë. Ideale mbi krevat ose në dhomën e fëmijëve.",
+      "material": "PLA i printuar, LED 2700K",
+      "dimensions": "Ø 30 cm",
+      "featured": true,
+      "inStock": true,
+      "images": [
+        "/img/seed/llamba-hene.svg"
+      ],
+      "createdAt": "2026-12-14T21:05:46.279Z"
+    },
+    {
+      "id": "p6",
+      "slug": "llamba-tavoline-mjegull",
+      "name": "Llamba e tavolinës Mjegull",
+      "categoryId": "c3",
+      "price": 64,
+      "oldPrice": null,
+      "description": "Abazhur liri mbi një bazë metalike ngjyrë sherebele. Dritë e shpërndarë për lexim.",
+      "material": "Li, metal i lyer",
+      "dimensions": "Ø 32 × 52 cm",
+      "featured": false,
+      "inStock": true,
+      "images": [
+        "/img/seed/llamba-tavoline.svg"
+      ],
+      "createdAt": "2026-12-13T21:05:46.279Z"
+    },
+    {
+      "id": "p7",
+      "slug": "jastek-re",
+      "name": "Jastëk Re",
+      "categoryId": "c4",
+      "price": 22,
+      "oldPrice": null,
+      "description": "Jastëk kadife me qepje në formë resh. Mbulesa hiqet dhe lahet.",
+      "material": "Kadife poliestri",
+      "dimensions": "45 × 45 cm",
+      "featured": true,
+      "inStock": true,
+      "images": [
+        "/img/seed/jastek-re.svg"
+      ],
+      "createdAt": "2026-12-12T21:05:46.279Z"
+    },
+    {
+      "id": "p8",
+      "slug": "batanije-mjegull",
+      "name": "Batanije Mjegull",
+      "categoryId": "c4",
+      "price": 58,
+      "oldPrice": null,
+      "description": "Batanije e endur me thekë në skaje. E lehtë, por shumë e ngrohtë.",
+      "material": "Pambuk 100%",
+      "dimensions": "130 × 170 cm",
+      "featured": false,
+      "inStock": true,
+      "images": [
+        "/img/seed/batanije-mjegull.svg"
+      ],
+      "createdAt": "2026-12-11T21:05:46.279Z"
+    },
+    {
+      "id": "p9",
+      "slug": "tablo-agim",
+      "name": "Tablo Agim",
+      "categoryId": "c5",
+      "price": 45,
+      "oldPrice": null,
+      "description": "Printim artistik me diell që lind mbi kodra, në kornizë druri të artë.",
+      "material": "Letër arti, kornizë druri",
+      "dimensions": "40 × 55 cm",
+      "featured": true,
+      "inStock": true,
+      "images": [
+        "/img/seed/tablo-agim.svg"
+      ],
+      "createdAt": "2026-12-10T21:05:46.279Z"
+    },
+    {
+      "id": "p10",
+      "slug": "pasqyre-harku",
+      "name": "Pasqyrë Harku",
+      "categoryId": "c5",
+      "price": 120,
+      "oldPrice": null,
+      "description": "Pasqyrë muri në formë harku me kornizë metalike të artë. E zmadhon dhe e ndriçon dhomën.",
+      "material": "Xham, metal i artë",
+      "dimensions": "50 × 90 cm",
+      "featured": false,
+      "inStock": true,
+      "images": [
+        "/img/seed/pasqyre-harku.svg"
+      ],
+      "createdAt": "2026-12-09T21:05:46.279Z"
+    }
+  ]
+}

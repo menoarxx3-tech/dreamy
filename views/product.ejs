@@ -1,0 +1,71 @@
+<%- include('partials/head', { bodyClass: 'page-product', metaDescription: product.description.slice(0, 155) }) %>
+<%- include('partials/header') %>
+
+<main id="main" class="page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Ku ndodhesh">
+      <a href="/katalogu">Katalogu</a>
+      <% if (product.category) { %><span aria-hidden="true">/</span><a href="/katalogu?kategoria=<%= product.category.slug %>"><%= product.category.name %></a><% } %>
+    </nav>
+
+    <article class="product" style="--tint: <%= product.category ? product.category.color : '#b8aef0' %>">
+      <div class="gallery" data-gallery>
+        <div class="gallery__stage" data-tilt data-tilt-max="9">
+          <% if (product.images && product.images.length) { %>
+            <img class="gallery__main" src="<%= product.images[0] %>" alt="<%= product.name %>" data-gallery-main>
+          <% } else { %>
+            <div class="card__empty"></div>
+          <% } %>
+          <span class="card__glare" aria-hidden="true"></span>
+        </div>
+        <% if (product.images && product.images.length > 1) { %>
+          <div class="gallery__thumbs">
+            <% product.images.forEach(function (img, i) { %>
+              <button type="button" class="<%= i === 0 ? 'is-on' : '' %>" data-gallery-thumb="<%= img %>" aria-label="Foto <%= i + 1 %>">
+                <img src="<%= img %>" alt="" loading="lazy">
+              </button>
+            <% }) %>
+          </div>
+        <% } %>
+      </div>
+
+      <div class="product__info">
+        <% if (product.category) { %><span class="card__cat"><i style="background:<%= product.category.color %>"></i><%= product.category.name %></span><% } %>
+        <h1 class="display product__title"><%= product.name %></h1>
+        <p class="product__price">
+          <%= money(product.price) %>
+          <% if (product.oldPrice && product.oldPrice > product.price) { %><s><%= money(product.oldPrice) %></s><% } %>
+        </p>
+        <p class="product__stock <%= product.inStock ? '' : 'is-out' %>"><%= product.inStock ? 'Në gjendje' : 'Mbaroi për momentin' %></p>
+        <div class="product__desc"><% product.description.split(/\n+/).forEach(function (para) { %><p><%= para %></p><% }) %></div>
+
+        <dl class="specs">
+          <% if (product.material) { %><div><dt>Materiali</dt><dd><%= product.material %></dd></div><% } %>
+          <% if (product.dimensions) { %><div><dt>Përmasat</dt><dd><%= product.dimensions %></dd></div><% } %>
+        </dl>
+
+        <div class="product__actions">
+          <% if (settings.whatsapp) { %>
+            <a class="btn btn--ink" target="_blank" rel="noopener"
+               href="https://wa.me/<%= settings.whatsapp %>?text=<%= encodeURIComponent('Përshëndetje! Dua të porosis: ' + product.name + ' (' + money(product.price) + ')') %>">Porosit në WhatsApp</a>
+          <% } %>
+          <a class="btn btn--ghost" href="/kontakt?produkt=<%= encodeURIComponent(product.name) %>">Pyet për këtë produkt</a>
+        </div>
+      </div>
+    </article>
+
+    <% if (related.length) { %>
+      <section class="related" aria-labelledby="related-title">
+        <header class="section-head">
+          <h2 id="related-title" class="display">Shkon bukur me</h2>
+          <% if (product.category) { %><a class="link" href="/katalogu?kategoria=<%= product.category.slug %>">Më shumë nga <%= product.category.name %></a><% } %>
+        </header>
+        <div class="grid">
+          <% related.forEach(function (p) { %><%- include('partials/product-card', { p: p }) %><% }) %>
+        </div>
+      </section>
+    <% } %>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

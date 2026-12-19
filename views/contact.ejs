@@ -1,0 +1,62 @@
+<%- include('partials/head', { bodyClass: 'page-contact' }) %>
+<%- include('partials/header') %>
+
+<main id="main" class="page">
+  <section class="page-hero" style="--tint:#cfc3ee">
+    <div class="wrap">
+      <h1 class="display page-hero__title">Kontakt</h1>
+      <p class="page-hero__lead">Pyetje për një produkt, porosi apo ide për dhomën? Na shkruaj.</p>
+    </div>
+  </section>
+
+  <div class="wrap contact">
+    <div class="contact__form">
+      <% if (sent) { %>
+        <div class="notice notice--ok" role="status">
+          <h2>Mesazhi u dërgua</h2>
+          <p>Faleminderit! Të përgjigjemi sa më shpejt, zakonisht brenda ditës.</p>
+          <a class="btn btn--ghost" href="/katalogu">Kthehu te katalogu</a>
+        </div>
+      <% } else { %>
+        <form method="post" action="/kontakt" class="form" novalidate data-validate>
+          <% if (error) { %><p class="notice notice--err" role="alert"><%= error %></p><% } %>
+          <label class="field">
+            <span>Emri</span>
+            <input name="name" required autocomplete="name" value="<%= form.name || '' %>">
+          </label>
+          <label class="field">
+            <span>Email ose telefon</span>
+            <input name="contact" required autocomplete="email" value="<%= form.contact || '' %>">
+          </label>
+          <label class="field">
+            <span>Tema</span>
+            <input name="subject" value="<%= form.subject || (product ? 'Pyetje për: ' + product : '') %>">
+          </label>
+          <label class="field">
+            <span>Mesazhi</span>
+            <textarea name="message" rows="6" required><%= form.message || '' %></textarea>
+          </label>
+          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <button class="btn btn--ink" type="submit">Dërgo mesazhin</button>
+        </form>
+      <% } %>
+    </div>
+
+    <aside class="contact__info">
+      <% if (settings.whatsapp) { %>
+        <a class="contact__wa" href="https://wa.me/<%= settings.whatsapp %>" target="_blank" rel="noopener">
+          <strong>WhatsApp</strong>
+          <span>Mënyra më e shpejtë për të porositur</span>
+        </a>
+      <% } %>
+      <dl class="specs">
+        <% if (settings.phone) { %><div><dt>Telefoni</dt><dd><a href="tel:<%= settings.phone.replace(/\s/g,'') %>"><%= settings.phone %></a></dd></div><% } %>
+        <% if (settings.email) { %><div><dt>Email</dt><dd><a href="mailto:<%= settings.email %>"><%= settings.email %></a></dd></div><% } %>
+        <% if (settings.address) { %><div><dt>Adresa</dt><dd><%= settings.address %></dd></div><% } %>
+        <% if (settings.hours) { %><div><dt>Orari</dt><dd><%= settings.hours %></dd></div><% } %>
+      </dl>
+    </aside>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,56 @@
+<%- include('partials/head', { bodyClass: 'page-catalog' }) %>
+<%- include('partials/header') %>
+
+<main id="main" class="page">
+  <section class="page-hero" style="--tint: <%= active ? active.color : '#b8aef0' %>">
+    <div class="wrap">
+      <h1 class="display page-hero__title"><%= active ? active.name : 'Katalogu' %></h1>
+      <p class="page-hero__lead"><%= active ? active.tagline : 'Të gjitha copat tona, të ndara sipas kategorive.' %></p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <form class="filters" method="get" action="/katalogu" data-filters>
+      <div class="chips" role="list">
+        <a role="listitem" class="chip <%= !active ? 'is-on' : '' %>" href="/katalogu<%= q ? '?q=' + encodeURIComponent(q) : '' %>">Të gjitha <small><%= total %></small></a>
+        <% categories.forEach(function (c) { %>
+          <a role="listitem" class="chip <%= active && active.id === c.id ? 'is-on' : '' %>" href="/katalogu?kategoria=<%= c.slug %><%= q ? '&q=' + encodeURIComponent(q) : '' %>">
+            <i style="background:<%= c.color %>"></i><%= c.name %> <small><%= counts[c.id] %></small>
+          </a>
+        <% }) %>
+      </div>
+      <div class="filters__row">
+        <% if (active) { %><input type="hidden" name="kategoria" value="<%= active.slug %>"><% } %>
+        <label class="field field--search">
+          <span class="sr">Kërko</span>
+          <input type="search" name="q" value="<%= q %>" placeholder="Kërko vazo, qiri, llambë…">
+        </label>
+        <label class="field field--select">
+          <span class="sr">Rendit</span>
+          <select name="rendit" data-autosubmit>
+            <option value="te-rejat" <%= sort === 'te-rejat' ? 'selected' : '' %>>Më të rejat</option>
+            <option value="cmimi-ulet" <%= sort === 'cmimi-ulet' ? 'selected' : '' %>>Çmimi: nga më i ulëti</option>
+            <option value="cmimi-larte" <%= sort === 'cmimi-larte' ? 'selected' : '' %>>Çmimi: nga më i larti</option>
+            <option value="emri" <%= sort === 'emri' ? 'selected' : '' %>>Emri A–Z</option>
+          </select>
+        </label>
+        <button class="btn btn--ink btn--small" type="submit">Kërko</button>
+      </div>
+    </form>
+
+    <p class="results" aria-live="polite"><%= products.length %> <%= products.length === 1 ? 'produkt' : 'produkte' %><%= q ? ' për “' + q + '”' : '' %></p>
+
+    <% if (products.length) { %>
+      <div class="grid grid--catalog">
+        <% products.forEach(function (p) { %><%- include('partials/product-card', { p: p }) %><% }) %>
+      </div>
+    <% } else { %>
+      <div class="empty">
+        <p>Nuk gjetëm asgjë këtu. Provo një fjalë tjetër ose shiko të gjitha produktet.</p>
+        <a class="btn btn--ghost" href="/katalogu">Shiko të gjitha</a>
+      </div>
+    <% } %>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

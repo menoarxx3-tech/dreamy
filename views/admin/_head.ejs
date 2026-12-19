@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title><%= title %> | Admin Dreamy Decor</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin">
+<% if (isAdmin) { %>
+<header class="abar">
+  <a class="abar__brand" href="/admin">Dreamy <em>Decor</em> <small>Paneli</small></a>
+  <div class="abar__right">
+    <a class="abtn abtn--quiet" href="/" target="_blank">Shiko faqen</a>
+    <form method="post" action="/admin/dil">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button class="abtn abtn--quiet" type="submit">Dil</button>
+    </form>
+  </div>
+</header>
+<% } %>
+<% if (flash) { %>
+  <div class="toast toast--<%= flash.type %>" role="status" data-toast><%= flash.text %></div>
+<% } %>

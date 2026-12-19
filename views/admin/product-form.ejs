@@ -1,0 +1,66 @@
+<%- include('_head') %>
+<main class="amain">
+  <a class="aback" href="/admin">Kthehu te produktet</a>
+  <section class="panel">
+    <div class="panel__head">
+      <h1><%= product.id ? 'Ndrysho: ' + product.name : 'Produkt i ri' %></h1>
+      <% if (product.id) { %><a class="abtn abtn--quiet" href="/produkt/<%= product.slug %>" target="_blank">Shiko në faqe</a><% } %>
+    </div>
+
+    <form class="pform" method="post" enctype="multipart/form-data" action="<%= product.id ? '/admin/produkt/' + product.id : '/admin/produkt/i-ri' %>">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+
+      <div class="pform__main">
+        <label class="afield"><span>Emri i produktit</span><input name="name" value="<%= product.name || '' %>" required placeholder="p.sh. Vazo Hëna"></label>
+        <label class="afield"><span>Kategoria</span>
+          <select name="categoryId" required>
+            <option value="">Zgjidh kategorinë</option>
+            <% categories.forEach(function (c) { %><option value="<%= c.id %>" <%= product.categoryId === c.id ? 'selected' : '' %>><%= c.name %></option><% }) %>
+          </select>
+        </label>
+        <div class="arow">
+          <label class="afield"><span>Çmimi (€)</span><input name="price" type="number" step="0.01" min="0" value="<%= product.price ?? '' %>" required></label>
+          <label class="afield"><span>Çmimi i vjetër (€), për oferta</span><input name="oldPrice" type="number" step="0.01" min="0" value="<%= product.oldPrice ?? '' %>"></label>
+        </div>
+        <label class="afield"><span>Përshkrimi</span><textarea name="description" rows="6" placeholder="Si duket, ku shkon bukur, si kujdesesh për të…"><%= product.description || '' %></textarea></label>
+        <div class="arow">
+          <label class="afield"><span>Materiali</span><input name="material" value="<%= product.material || '' %>"></label>
+          <label class="afield"><span>Përmasat</span><input name="dimensions" value="<%= product.dimensions || '' %>" placeholder="p.sh. Ø 18 × 28 cm"></label>
+        </div>
+        <div class="checks">
+          <label class="check"><input type="checkbox" name="featured" <%= product.featured ? 'checked' : '' %>><span>Shfaqe në ballinë</span></label>
+          <label class="check"><input type="checkbox" name="inStock" <%= product.inStock ? 'checked' : '' %>><span>Në gjendje</span></label>
+        </div>
+      </div>
+
+      <div class="pform__side">
+        <h2>Fotot</h2>
+        <% if (product.images && product.images.length) { %>
+          <p class="ahelp">Fotoja e parë shfaqet në katalog. Shëno ato që do t'i heqësh.</p>
+          <div class="pimgs">
+            <% product.images.forEach(function (img) { %>
+              <label class="pimg">
+                <img src="<%= img %>" alt="">
+                <input type="checkbox" name="removeImages" value="<%= img %>"><span>Hiqe</span>
+              </label>
+            <% }) %>
+          </div>
+        <% } %>
+        <label class="drop" data-drop>
+          <input type="file" name="images" accept="image/*" multiple data-file>
+          <strong>Zgjidh ose tërhiq fotot këtu</strong>
+          <span>JPG, PNG ose WEBP, deri në 6 MB secila, maksimumi 8</span>
+        </label>
+        <div class="previews" data-previews></div>
+      </div>
+
+      <div class="pform__foot">
+        <a class="abtn abtn--quiet" href="/admin">Anulo</a>
+        <button class="abtn abtn--ink" type="submit"><%= product.id ? 'Ruaj ndryshimet' : 'Shto në katalog' %></button>
+      </div>
+    </form>
+  </section>
+</main>
+<script src="/js/admin.js" defer></script>
+</body>
+</html>

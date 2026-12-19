@@ -1,0 +1,37 @@
+<%- include('partials/head', { bodyClass: 'page-about' }) %>
+<%- include('partials/header') %>
+
+<main id="main" class="page">
+  <section class="page-hero" style="--tint:#f3d4dc">
+    <div class="wrap">
+      <h1 class="display page-hero__title">Rreth nesh</h1>
+      <p class="page-hero__lead">Një dyqan i vogël për njerëz që duan shtëpi të qetë.</p>
+    </div>
+  </section>
+
+  <div class="wrap about">
+    <div class="about__text">
+      <p class="about__big">Dreamy Decor lindi nga një ide e thjeshtë: shtëpia duhet të jetë vendi ku pushon mendja.</p>
+      <p>Kërkojmë vazo me forma të buta, qirinj me aroma të lehta, llamba me dritë të ngrohtë dhe tekstile që të ftojnë të ulesh. Ngjyrat i mbajmë të qeta, që copat të shkojnë bashkë edhe kur i blen në kohë të ndryshme.</p>
+      <p>Nëse nuk je i sigurt çfarë i shkon dhomës tënde, na dërgo një foto. Të sugjerojmë me kënaqësi.</p>
+    </div>
+    <ul class="values">
+      <li style="--tint:#b8aef0"><h2>Ngjyra të buta</h2><p>Lila, rozë e zbehtë, sherebelë dhe ar i lehtë. Një paletë që qetëson.</p></li>
+      <li style="--tint:#f6e3b8"><h2>Dritë e ngrohtë</h2><p>Llamba dhe qirinj që e kthejnë mbrëmjen në moment të veçantë.</p></li>
+      <li style="--tint:#c9d6c4"><h2>Materiale të prekshme</h2><p>Qeramikë, li, pambuk dhe dru, që ndihen mirë në dorë.</p></li>
+    </ul>
+  </div>
+
+  <section class="cta">
+    <div class="wrap cta__inner">
+      <h2 class="display">Eja ta shohësh nga afër</h2>
+      <p><%= settings.address %><%= settings.hours ? ', ' + settings.hours : '' %></p>
+      <div class="hero__actions">
+        <a class="btn btn--ink" href="/katalogu">Shiko katalogun</a>
+        <a class="btn btn--ghost" href="/kontakt">Na kontakto</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

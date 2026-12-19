@@ -1,0 +1,179 @@
+<%- include('_head') %>
+<main class="amain">
+  <section class="stats">
+    <a href="/admin?tab=produktet"><strong><%= stats.products %></strong><span>Produkte</span></a>
+    <a href="/admin?tab=kategorite"><strong><%= stats.categories %></strong><span>Kategori</span></a>
+    <a href="/admin?tab=produktet"><strong><%= stats.featured %></strong><span>Të veçanta në ballinë</span></a>
+    <a href="/admin?tab=mesazhet" class="<%= stats.unread ? 'has-new' : '' %>"><strong><%= stats.unread %></strong><span>Mesazhe të palexuara</span></a>
+  </section>
+
+  <nav class="tabs" aria-label="Seksionet e panelit">
+    <a href="/admin?tab=produktet" class="<%= tab === 'produktet' ? 'is-on' : '' %>">Produktet</a>
+    <a href="/admin?tab=kategorite" class="<%= tab === 'kategorite' ? 'is-on' : '' %>">Kategoritë</a>
+    <a href="/admin?tab=mesazhet" class="<%= tab === 'mesazhet' ? 'is-on' : '' %>">Mesazhet<% if (stats.unread) { %> <b><%= stats.unread %></b><% } %></a>
+    <a href="/admin?tab=cilesimet" class="<%= tab === 'cilesimet' ? 'is-on' : '' %>">Të dhënat e biznesit</a>
+  </nav>
+
+  <% if (tab === 'produktet') { %>
+    <section class="panel">
+      <div class="panel__head">
+        <h1>Produktet</h1>
+        <a class="abtn abtn--ink" href="/admin/produkt/i-ri">Shto produkt</a>
+      </div>
+      <form class="afilters" method="get" action="/admin">
+        <input type="hidden" name="tab" value="produktet">
+        <input type="search" name="q" value="<%= q %>" placeholder="Kërko sipas emrit" aria-label="Kërko produkt">
+        <select name="kategoria" aria-label="Filtro sipas kategorisë" onchange="this.form.submit()">
+          <option value="">Të gjitha kategoritë</option>
+          <% categories.forEach(function (c) { %><option value="<%= c.id %>" <%= catFilter === c.id ? 'selected' : '' %>><%= c.name %> (<%= c.count %>)</option><% }) %>
+        </select>
+        <button class="abtn" type="submit">Kërko</button>
+      </form>
+
+      <% if (!products.length) { %>
+        <div class="aempty">
+          <p>Asnjë produkt këtu ende.</p>
+          <a class="abtn abtn--ink" href="/admin/produkt/i-ri">Shto produktin e parë</a>
+        </div>
+      <% } else { %>
+        <ul class="plist">
+          <% products.forEach(function (p) { %>
+            <li class="prow">
+              <div class="prow__img"><% if (p.images && p.images[0]) { %><img src="<%= p.images[0] %>" alt=""><% } %></div>
+              <div class="prow__main">
+                <a class="prow__name" href="/admin/produkt/<%= p.id %>"><%= p.name %></a>
+                <span class="prow__meta">
+                  <% if (p.category) { %><i style="background:<%= p.category.color %>"></i><%= p.category.name %><% } %>
+                  <%= p.inStock ? '' : ', mbaroi' %>
+                </span>
+              </div>
+              <div class="prow__price"><%= money(p.price) %></div>
+              <div class="prow__actions">
+                <form method="post" action="/admin/produkt/<%= p.id %>/vecanto">
+                  <input type="hidden" name="_csrf" value="<%= csrf %>">
+                  <button class="star <%= p.featured ? 'is-on' : '' %>" type="submit" title="<%= p.featured ? 'Hiqe nga ballina' : 'Shfaqe në ballinë' %>" aria-label="<%= p.featured ? 'Hiqe nga ballina' : 'Shfaqe në ballinë' %>">★</button>
+                </form>
+                <a class="abtn abtn--small" href="/admin/produkt/<%= p.id %>">Ndrysho</a>
+                <a class="abtn abtn--small abtn--quiet" href="/produkt/<%= p.slug %>" target="_blank">Shiko</a>
+                <form method="post" action="/admin/produkt/<%= p.id %>/fshi" data-confirm="Ta fshij “<%= p.name %>”? Fotot fshihen gjithashtu.">
+                  <input type="hidden" name="_csrf" value="<%= csrf %>">
+                  <button class="abtn abtn--small abtn--danger" type="submit">Fshi</button>
+                </form>
+              </div>
+            </li>
+          <% }) %>
+        </ul>
+      <% } %>
+    </section>
+  <% } %>
+
+  <% if (tab === 'kategorite') { %>
+    <section class="panel panel--split">
+      <div>
+        <div class="panel__head"><h1>Kategoritë</h1></div>
+        <% if (!categories.length) { %><div class="aempty"><p>Krijo kategorinë e parë me formularin.</p></div><% } %>
+        <ul class="clist">
+          <% categories.forEach(function (c) { %>
+            <li class="crow">
+              <details>
+                <summary>
+                  <i style="background:<%= c.color %>"></i>
+                  <span class="crow__name"><%= c.name %></span>
+                  <span class="crow__count"><%= c.count %> produkte</span>
+                  <span class="crow__edit">Ndrysho</span>
+                </summary>
+                <form class="aform" method="post" action="/admin/kategori">
+                  <input type="hidden" name="_csrf" value="<%= csrf %>">
+                  <input type="hidden" name="id" value="<%= c.id %>">
+                  <label class="afield"><span>Emri</span><input name="name" value="<%= c.name %>" required></label>
+                  <label class="afield"><span>Përshkrim i shkurtër</span><input name="tagline" value="<%= c.tagline %>"></label>
+                  <div class="arow">
+                    <label class="afield"><span>Ngjyra</span><input type="color" name="color" value="<%= c.color %>"></label>
+                    <label class="afield"><span>Renditja</span><input type="number" name="order" value="<%= c.order %>"></label>
+                  </div>
+                  <div class="arow arow--end">
+                    <a class="abtn abtn--quiet" href="/admin/produkt/i-ri?kategoria=<%= c.id %>">Shto produkt këtu</a>
+                    <button class="abtn abtn--ink" type="submit">Ruaj</button>
+                  </div>
+                </form>
+                <form method="post" action="/admin/kategori/<%= c.id %>/fshi" class="crow__del" data-confirm="Ta fshij kategorinë “<%= c.name %>”?">
+                  <input type="hidden" name="_csrf" value="<%= csrf %>">
+                  <button class="abtn abtn--small abtn--danger" type="submit" <%= c.count ? 'disabled title="Ka produkte brenda"' : '' %>>Fshi kategorinë</button>
+                </form>
+              </details>
+            </li>
+          <% }) %>
+        </ul>
+      </div>
+      <aside class="acard">
+        <h2>Kategori e re</h2>
+        <form class="aform" method="post" action="/admin/kategori">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <label class="afield"><span>Emri</span><input name="name" required placeholder="p.sh. Lule të thata"></label>
+          <label class="afield"><span>Përshkrim i shkurtër</span><input name="tagline" placeholder="Shfaqet në ballinë dhe katalog"></label>
+          <div class="arow">
+            <label class="afield"><span>Ngjyra</span><input type="color" name="color" value="#b8aef0"></label>
+            <label class="afield"><span>Renditja</span><input type="number" name="order" value="<%= categories.length + 1 %>"></label>
+          </div>
+          <button class="abtn abtn--ink abtn--wide" type="submit">Krijo kategorinë</button>
+        </form>
+      </aside>
+    </section>
+  <% } %>
+
+  <% if (tab === 'mesazhet') { %>
+    <section class="panel">
+      <div class="panel__head"><h1>Mesazhet nga faqja</h1></div>
+      <% if (!messages.length) { %>
+        <div class="aempty"><p>Asnjë mesazh ende. Mesazhet nga formulari i kontaktit shfaqen këtu.</p></div>
+      <% } %>
+      <ul class="mlist">
+        <% messages.forEach(function (m) { %>
+          <li class="mrow <%= m.read ? '' : 'is-new' %>">
+            <div class="mrow__head">
+              <strong><%= m.name %></strong>
+              <span><%= m.contact %></span>
+              <time datetime="<%= m.createdAt %>"><%= new Date(m.createdAt).toLocaleString('sq-AL') %></time>
+            </div>
+            <% if (m.subject) { %><p class="mrow__subject"><%= m.subject %></p><% } %>
+            <p class="mrow__body"><%= m.message %></p>
+            <div class="mrow__actions">
+              <form method="post" action="/admin/mesazh/<%= m.id %>/lexuar">
+                <input type="hidden" name="_csrf" value="<%= csrf %>">
+                <input type="hidden" name="read" value="<%= m.read ? '0' : '1' %>">
+                <button class="abtn abtn--small" type="submit"><%= m.read ? 'Shëno si të palexuar' : 'Shëno si të lexuar' %></button>
+              </form>
+              <form method="post" action="/admin/mesazh/<%= m.id %>/fshi" data-confirm="Ta fshij këtë mesazh?">
+                <input type="hidden" name="_csrf" value="<%= csrf %>">
+                <button class="abtn abtn--small abtn--danger" type="submit">Fshi</button>
+              </form>
+            </div>
+          </li>
+        <% }) %>
+      </ul>
+    </section>
+  <% } %>
+
+  <% if (tab === 'cilesimet') { %>
+    <section class="panel">
+      <div class="panel__head"><h1>Të dhënat e biznesit</h1></div>
+      <p class="ahelp">Këto shfaqen në kokën, fundin dhe faqen e kontaktit.</p>
+      <form class="aform aform--grid" method="post" action="/admin/cilesimet">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <label class="afield"><span>Emri i biznesit</span><input name="brand" value="<%= settings.brand %>"></label>
+        <label class="afield"><span>Telefoni</span><input name="phone" value="<%= settings.phone %>"></label>
+        <label class="afield"><span>Numri i WhatsApp (vetëm shifra, me prefiks)</span><input name="whatsapp" value="<%= settings.whatsapp %>" inputmode="numeric" pattern="[0-9]*" placeholder="38344123456"></label>
+        <label class="afield"><span>Email</span><input name="email" type="email" value="<%= settings.email %>"></label>
+        <label class="afield"><span>Adresa</span><input name="address" value="<%= settings.address %>"></label>
+        <label class="afield"><span>Orari</span><input name="hours" value="<%= settings.hours %>"></label>
+        <label class="afield"><span>Instagram (link)</span><input name="instagram" value="<%= settings.instagram %>"></label>
+        <label class="afield"><span>Facebook (link)</span><input name="facebook" value="<%= settings.facebook %>"></label>
+        <label class="afield"><span>TikTok (link)</span><input name="tiktok" value="<%= settings.tiktok %>"></label>
+        <div class="arow arow--end"><button class="abtn abtn--ink" type="submit">Ruaj të dhënat</button></div>
+      </form>
+    </section>
+  <% } %>
+</main>
+<script src="/js/admin.js" defer></script>
+</body>
+</html>

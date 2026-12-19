@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title ? title + ' | ' + (settings.brand || 'Dreamy Decor') : (settings.brand || 'Dreamy Decor') + ' | Dekor për shtëpi' %></title>
+  <meta name="description" content="<%= typeof metaDescription !== 'undefined' ? metaDescription : 'Dreamy Decor: vazo, qirinj, llamba, tekstile dhe art muri për një shtëpi të qetë e të butë.' %>">
+  <meta name="theme-color" content="#eeebf8">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/italiana-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>">
+<a class="skip" href="#main">Kalo te përmbajtja</a>
