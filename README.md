@@ -22,8 +22,8 @@ Shko te `http://localhost:3000/admin`.
 
 | Variabla | Parazgjedhja | Përshkrimi |
 |---|---|---|
-| `ADMIN_USER` | `admin` | Përdoruesi i adminit |
-| `ADMIN_PASSWORD` | `dreamy2026` | **Ndryshoje patjetër para publikimit** |
+| `ADMIN_USER` | `sssadminosss` | Përdoruesi i adminit |
+| `ADMIN_PASSWORD` | `sssdreamy2026sss` | **Ndryshoje patjetër para publikimit** |
 | `SESSION_SECRET` | (vlerë testi) | Një tekst i gjatë e i rastësishëm |
 | `PORT` | `3000` | Porti i serverit |
 
